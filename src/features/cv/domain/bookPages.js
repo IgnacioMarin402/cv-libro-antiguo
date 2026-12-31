@@ -6,6 +6,7 @@ import {
   EXPERIENCE,
   PROJECTS,
   MENTORING,
+  TALK,
   EDUCATION,
   LANGUAGES,
   CERTIFICATIONS,
@@ -18,8 +19,8 @@ import {
 // goes on which page is decided here, how a heading looks is decided
 // there.
 //
-// Consultora Cima takes a whole spread: eight long bullets don't fit one
-// face at a size anyone can read.
+// The current job takes two pages: its bullets don't fit one face at a
+// size anyone can read.
 
 const entry = (job, bullets = job.bullets) => [
   { kind: 'entry', title: job.role, org: job.place ? `${job.org} · ${job.place}` : job.org, dates: job.dates },
@@ -30,7 +31,8 @@ const entry = (job, bullets = job.bullets) => [
 
 const find = (org) => EXPERIENCE.find((job) => job.org === org)
 const [current] = EXPERIENCE
-const cima = find('Consultora Cima')
+// The same employer twice: the older job is looked up apart from the current one.
+const portal = EXPERIENCE.find((job) => job.org === current.org && job !== current)
 const EXP = 'Experiencia'
 
 export const BOOK_PAGES = [
@@ -58,17 +60,17 @@ export const BOOK_PAGES = [
   },
   { blocks: [{ kind: 'heading', text: 'Perfil' }, { kind: 'para', text: PROFILE, dropCap: true }] },
   { blocks: [{ kind: 'heading', text: 'Stack técnico' }, { kind: 'pairs', items: STACK }] },
-  { blocks: [{ kind: 'heading', text: EXP }, ...entry(current)] },
-  { head: EXP, blocks: entry(cima, cima.bullets.slice(0, 4)) },
+  { blocks: [{ kind: 'heading', text: EXP }, ...entry(current, current.bullets.slice(0, 3))] },
   {
     head: EXP,
     blocks: [
-      { kind: 'note', text: `${cima.org}, continuación.` },
-      { kind: 'bullets', items: cima.bullets.slice(4) },
-      { kind: 'meta', label: 'Stack', text: cima.stack },
+      { kind: 'note', text: `${current.org}, continuación.` },
+      { kind: 'bullets', items: current.bullets.slice(3) },
+      { kind: 'meta', label: 'Stack', text: current.stack },
     ],
   },
-  { head: EXP, blocks: entry(find('CorreosChile')) },
+  { head: EXP, blocks: entry(find('Consultora Cima')) },
+  { head: EXP, blocks: entry(portal) },
   { head: EXP, blocks: entry(find('Anticipa S.A.')) },
   { head: EXP, blocks: entry(find('Holdco Networks')) },
   { head: EXP, blocks: entry(find('Mundo Pacífico')) },
@@ -91,9 +93,10 @@ export const BOOK_PAGES = [
   },
   {
     blocks: [
-      { kind: 'heading', text: 'Mentoría' },
+      { kind: 'heading', text: 'Mentoría y charlas' },
       { kind: 'entry', title: MENTORING.title, org: MENTORING.note },
       { kind: 'para', text: MENTORING.text },
+      { kind: 'entry', title: TALK.title, org: TALK.note },
       { kind: 'space', mm: 8 },
       { kind: 'heading', text: 'Idiomas' },
       { kind: 'pairs', items: LANGUAGES },

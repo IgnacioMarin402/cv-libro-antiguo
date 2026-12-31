@@ -116,13 +116,13 @@ body {
   color: var(--cv-rubric);
 }
 
-.cv a {
+.cv-sheet a {
   color: inherit;
   text-decoration-color: rgba(140, 35, 18, 0.45);
   text-underline-offset: 3px;
 }
 
-.cv a:hover {
+.cv-sheet a:hover {
   color: var(--cv-rubric);
 }
 
