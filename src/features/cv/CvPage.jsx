@@ -1,4 +1,4 @@
-import { PERSON, PROFILE, STACK, EXPERIENCE, PROJECTS, MENTORING, EDUCATION, LANGUAGES, CERTIFICATIONS } from './domain/cv'
+import { PERSON, PROFILE, STACK, EXPERIENCE, PROJECTS, MENTORING, TALK, EDUCATION, LANGUAGES, CERTIFICATIONS } from './domain/cv'
 import './cv.css'
 
 // The CV as a page: everything in domain/cv, set for reading on a screen
@@ -107,8 +107,9 @@ export default function CvPage() {
         </section>
 
         <section>
-          <h2>Mentoría</h2>
+          <h2>Mentoría y charlas</h2>
           <Entry title={MENTORING.title} org={MENTORING.note} note={MENTORING.text} />
+          <Entry title={TALK.title} org={TALK.note} />
         </section>
 
         <div className="cv-columns">
